@@ -332,11 +332,11 @@ export default function App() {
               <div className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none">
                 <MediaFrame
                   src={ASSETS.lucasPhotoUrl}
-                  alt="Lucas Leopoldo, engenheiro mecânico da LL Engenharia, em ambiente industrial"
+                  alt="Lucas Leopoldo, engenheiro mecânico da LL Engenharia"
                   aspectClass="aspect-[3/4]"
                   objectPositionClass="object-top"
                   fallbackKind="portrait"
-                  fallbackLabel="Espaço reservado para a foto profissional de Lucas Leopoldo em ambiente industrial."
+                  fallbackLabel="Espaço reservado para a foto profissional de Lucas Leopoldo."
                 />
               </div>
 
