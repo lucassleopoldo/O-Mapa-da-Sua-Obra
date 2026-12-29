@@ -3,38 +3,38 @@ import galpaoImg from '../assets/images/galpao_alma_cheia_1798485287896.jpg';
 /**
  * Configuração central da página de vendas "O Mapa da Sua Obra".
  *
- * Substitua os valores abaixo pelos seus links e e-mail reais.
+ * Substitua os valores abaixo pelos seus endereços reais.
  */
-export const HOTMART_CHECKOUT_URL = "COLE_AQUI_O_LINK_REAL";
-export const WHATSAPP_URL = "COLE_AQUI_O_LINK_REAL";
-export const INSTAGRAM_URL = "COLE_AQUI_O_LINK_REAL";
-export const LINKEDIN_URL = "COLE_AQUI_O_LINK_REAL";
+export const HOTMART_CHECKOUT_URL = "https://pay.hotmart.com/U109248913K";
+export const WHATSAPP_URL = "COLE_AQUI_O_LINK_REAL_DO_WHATSAPP";
+export const INSTAGRAM_URL = "COLE_AQUI_O_LINK_REAL_DO_INSTAGRAM";
+export const LINKEDIN_URL = "COLE_AQUI_O_LINK_REAL_DO_LINKEDIN";
 export const EMAIL_CONTATO = "COLE_AQUI_O_EMAIL_REAL";
 
 export function isLinkConfigured(value: string): boolean {
   const trimmed = value.trim();
-  return (
-    trimmed.length > 0 &&
-    !trimmed.includes('COLE_AQUI_')
-  );
+  return trimmed.length > 0 && !trimmed.includes('COLE_AQUI_');
 }
 
 /**
- * Arquivos de mídia.
- * - logoUrl: deixe string vazia ('') para usar a marca vetorial da LL Engenharia,
- *   ou importe/informe o caminho do arquivo enviado.
- * - galpaoImageUrl: foto do galpão de alma cheia.
- * - lucasPhotoUrl: retrato oficial de Lucas Leopoldo em preto e dourado.
+ * Arquivos de mídia da página.
+ * - logoUrl: deixe '' para exibir a marca vetorial da LL Engenharia,
+ *   ou informe o caminho relativo da logo enviada.
+ * - galpaoImageUrl: foto real do galpão de alma cheia do portfólio.
+ * - lucasPhotoUrl: foto oficial de Lucas Leopoldo enviada em preto e dourado.
+ * - model3dPreviewUrl: quando quiser adicionar uma prévia/imagem real do modelo 3D interativo
+ *   da estrutura, informe o caminho relativo aqui (deixe '' para usar o desenho isométrico em barras).
  */
 export const ASSETS = {
   logoUrl: '',
   galpaoImageUrl: galpaoImg,
   lucasPhotoUrl: './assets/aistudio/Retrato_profissional_em_preto_e_dourado_1973846e.png',
+  model3dPreviewUrl: '',
 };
 
 /**
  * Links de contato exibidos no rodapé.
- * Todos apontam diretamente para as constantes definidas acima.
+ * Todos usam diretamente as constantes declaradas acima.
  */
 export const SOCIAL_LINKS = [
   {

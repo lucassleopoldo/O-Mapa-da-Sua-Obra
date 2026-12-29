@@ -12,31 +12,36 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'substitui-projeto',
     question: 'O relatório substitui um projeto estrutural?',
     answer:
-      'Não. O documento serve para orçamento preliminar. Ele não substitui o projeto estrutural, o detalhamento técnico ou a responsabilidade técnica da obra.',
+      'Não. O material serve para apoiar o seu orçamento preliminar. Ele não substitui um projeto estrutural, um detalhamento técnico ou a responsabilidade técnica da obra.',
   },
   {
-    id: 'tipo-de-obra',
-    question: 'Que tipo de obra pode ser analisada?',
+    id: 'quantas-obras',
+    question: 'Quantas obras estão incluídas?',
+    answer: 'Você recebe a análise de uma obra por compra.',
+  },
+  {
+    id: 'quanto-tempo',
+    question: 'Quanto tempo demora?',
     answer:
-      'Galpões e estruturas metálicas convencionais, desde que os dados enviados sejam suficientes para a análise. Estruturas especiais podem exigir uma avaliação separada.',
+      'Eu te entrego o relatório em até 48 horas depois que todas as informações necessárias forem recebidas.',
   },
   {
     id: 'preciso-projeto-pronto',
     question: 'Preciso ter o projeto pronto?',
     answer:
-      'Não necessariamente. Você pode enviar as medidas, um croqui, imagens ou os arquivos disponíveis. Quanto melhores forem os dados enviados, melhor será a análise.',
+      'Não. Você pode me enviar medidas, croquis, fotos ou os arquivos disponíveis. Quanto melhores forem os dados enviados, melhor será a análise.',
   },
   {
-    id: 'duvida-whatsapp',
-    question: 'Como funciona a dúvida pelo WhatsApp?',
+    id: 'modelo-3d',
+    question: 'Como funciona o modelo 3D interativo da minha estrutura?',
     answer:
-      'Após a entrega do PDF, você pode enviar uma dúvida objetiva relacionada à obra analisada e aos dados apresentados no documento. Não inclui atendimento ilimitado.',
+      'Eu preparo um modelo 3D em barras com base nas medidas e características que você me enviar e entrego um link exclusivo para você girar, aproximar e apresentar a proposta ao seu cliente. Trata-se de uma representação visual personalizada — não é um projeto estrutural e não deve ser usada para fabricação ou montagem.',
   },
   {
-    id: 'mais-de-uma-obra',
-    question: 'Posso incluir mais de uma estrutura no mesmo pedido?',
+    id: 'como-envio',
+    question: 'Como envio os dados?',
     answer:
-      'Não. Cada contratação cobre apenas uma construção específica. Para avaliar outra obra, é necessário fazer uma nova compra.',
+      'Depois da compra, você acessará o produto na Hotmart e encontrará o link para preencher o formulário da sua obra.',
   },
 ];
 

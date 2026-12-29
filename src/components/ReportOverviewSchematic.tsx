@@ -13,7 +13,7 @@ const REPORT_SECTIONS = [
 
 export function ReportOverviewSchematic() {
   return (
-    <div className="rounded-sm border border-steel-border bg-surface p-6 sm:p-8">
+    <div className="rounded-sm border border-steel-border bg-obsidian p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4 border-b border-steel-border pb-5">
         <div>
           <p className="text-[12px] font-medium text-steel-muted">
@@ -28,7 +28,7 @@ export function ReportOverviewSchematic() {
         </div>
         <div
           aria-hidden="true"
-          className="hidden h-12 w-12 shrink-0 items-center justify-center border border-steel-border bg-obsidian sm:flex"
+          className="hidden h-12 w-12 shrink-0 items-center justify-center border border-steel-border bg-surface sm:flex"
         >
           {/* Minimal structural portal frame schematic */}
           <svg viewBox="0 0 40 40" className="h-7 w-7" fill="none">
@@ -43,7 +43,7 @@ export function ReportOverviewSchematic() {
       {/* Desenho técnico estilizado de pórtico de alma cheia */}
       <div
         aria-hidden="true"
-        className="my-6 flex items-center justify-center border border-steel-border/80 bg-obsidian px-4 py-6"
+        className="my-6 flex items-center justify-center border border-steel-border/80 bg-surface px-4 py-6"
       >
         <svg viewBox="0 0 360 116" className="h-auto w-full max-w-[340px]" fill="none">
           <line x1="20" y1="98" x2="340" y2="98" stroke="#3A424F" strokeWidth="1.2" />
