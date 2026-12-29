@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0B0C0E;
+  --color-surface: #12151A;
+  --color-surface-elevated: #171B22;
+  --color-steel-border: #262C36;
+  --color-steel-strong: #3A424F;
+  --color-steel-muted: #98A2B0;
+  --color-steel-light: #C6CDD6;
+  --color-gold: #D4A017;
+  --color-gold-hover: #E5B429;
+  --color-gold-muted: #B68A16;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: #F4F5F7;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

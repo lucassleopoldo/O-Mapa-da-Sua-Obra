@@ -1,0 +1,6 @@
+{
+  "name": "O Mapa da Sua Obra | LL Engenharia",
+  "description": "Descubra quanto aço sua obra pode consumir antes de passar um orçamento ao seu cliente.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
