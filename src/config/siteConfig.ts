@@ -3,18 +3,19 @@ import galpaoImg from '../assets/images/galpao_alma_cheia_1798485287896.jpg';
 /**
  * Configuração central da página de vendas "O Mapa da Sua Obra".
  *
- * Para atualizar o link de checkout, a logo, as fotos ou os contatos:
- * basta substituir os valores abaixo.
+ * Substitua os valores abaixo pelos seus links e e-mail reais.
  */
+export const HOTMART_CHECKOUT_URL = "COLE_AQUI_O_LINK_REAL";
+export const WHATSAPP_URL = "COLE_AQUI_O_LINK_REAL";
+export const INSTAGRAM_URL = "COLE_AQUI_O_LINK_REAL";
+export const LINKEDIN_URL = "COLE_AQUI_O_LINK_REAL";
+export const EMAIL_CONTATO = "COLE_AQUI_O_EMAIL_REAL";
 
-// Substitua pelo seu link real de checkout da Hotmart.
-export const HOTMART_CHECKOUT_URL = 'https://pay.hotmart.com/SEU_LINK_HOTMART_AQUI';
-
-export function isHotmartConfigured(url: string = HOTMART_CHECKOUT_URL): boolean {
+export function isLinkConfigured(value: string): boolean {
+  const trimmed = value.trim();
   return (
-    url.trim().length > 0 &&
-    !url.includes('SEU_LINK_HOTMART_AQUI') &&
-    (url.startsWith('https://') || url.startsWith('http://'))
+    trimmed.length > 0 &&
+    !trimmed.includes('COLE_AQUI_')
   );
 }
 
@@ -22,8 +23,8 @@ export function isHotmartConfigured(url: string = HOTMART_CHECKOUT_URL): boolean
  * Arquivos de mídia.
  * - logoUrl: deixe string vazia ('') para usar a marca vetorial da LL Engenharia,
  *   ou importe/informe o caminho do arquivo enviado.
- * - galpaoImageUrl: substitua o import acima pela foto oficial do galpão de alma cheia do portfólio.
- * - lucasPhotoUrl: foto oficial de Lucas Leopoldo enviada em preto e dourado.
+ * - galpaoImageUrl: foto do galpão de alma cheia.
+ * - lucasPhotoUrl: retrato oficial de Lucas Leopoldo em preto e dourado.
  */
 export const ASSETS = {
   logoUrl: '',
@@ -33,28 +34,36 @@ export const ASSETS = {
 
 /**
  * Links de contato exibidos no rodapé.
- * Substitua pelos endereços oficiais da LL Engenharia.
+ * Todos apontam diretamente para as constantes definidas acima.
  */
 export const SOCIAL_LINKS = [
   {
     id: 'instagram',
     label: 'Instagram',
-    href: 'https://instagram.com/llengenharia',
+    varName: 'INSTAGRAM_URL',
+    rawValue: INSTAGRAM_URL,
+    href: INSTAGRAM_URL,
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://linkedin.com/company/llengenharia',
+    varName: 'LINKEDIN_URL',
+    rawValue: LINKEDIN_URL,
+    href: LINKEDIN_URL,
   },
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    href: 'https://wa.me/5500000000000',
+    varName: 'WHATSAPP_URL',
+    rawValue: WHATSAPP_URL,
+    href: WHATSAPP_URL,
   },
   {
     id: 'email',
     label: 'E-mail',
-    href: 'mailto:contato@llengenharia.com.br',
+    varName: 'EMAIL_CONTATO',
+    rawValue: EMAIL_CONTATO,
+    href: isLinkConfigured(EMAIL_CONTATO) ? `mailto:${EMAIL_CONTATO}` : EMAIL_CONTATO,
   },
 ] as const;
 
@@ -63,6 +72,4 @@ export const OFFER = {
   companyName: 'LL Engenharia',
   divisionName: 'Projetos Industriais',
   price: 'R$ 89,00',
-  scopeLine: 'Uma obra por compra',
-  deliveryLine: 'Entrega em até 48 horas após o recebimento completo dos dados',
 };

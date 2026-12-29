@@ -3,15 +3,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {Check, FileText, Instagram, Linkedin, Mail, MessageCircle, X} from 'lucide-react';
-import {useEffect, useState} from 'react';
+import {Check, Instagram, Linkedin, Mail, MessageCircle, X} from 'lucide-react';
+import {type MouseEvent, useEffect, useState} from 'react';
 import {BrandMark} from './components/BrandMark';
 import {CheckoutButton} from './components/CheckoutButton';
 import {FaqAccordion} from './components/FaqAccordion';
-import {Header} from './components/Header';
 import {MediaFrame} from './components/MediaFrame';
 import {ReportOverviewSchematic} from './components/ReportOverviewSchematic';
-import {ASSETS, HOTMART_CHECKOUT_URL, OFFER, SOCIAL_LINKS} from './config/siteConfig';
+import {
+  ASSETS,
+  HOTMART_CHECKOUT_URL,
+  OFFER,
+  SOCIAL_LINKS,
+  isLinkConfigured,
+} from './config/siteConfig';
 
 const PROBLEMS = [
   {
@@ -28,25 +33,11 @@ const PROBLEMS = [
   },
 ];
 
-const STEPS = [
-  {
-    number: '1',
-    title: 'Você envia os dados da obra',
-    description:
-      'Após a compra na Hotmart, você acessa o formulário e informa as medidas, croqui, imagens ou arquivos disponíveis.',
-  },
-  {
-    number: '2',
-    title: 'A LL Engenharia analisa as informações',
-    description:
-      'Avaliação técnica das características da estrutura, localização, ação do vento e referências compatíveis do portfólio.',
-  },
-  {
-    number: '3',
-    title: 'Você recebe um relatório personalizado em PDF',
-    description:
-      'Entrega em até 48 horas após o recebimento completo das informações, com os dados organizados para apoiar o seu orçamento.',
-  },
+const LAUNCH_BONUS_ITEMS = [
+  'Relatório com a logo da empresa',
+  'Uma dúvida relacionada ao relatório',
+  'Atendimento direto pelo WhatsApp',
+  'Orientação sobre os dados apresentados',
 ];
 
 const DELIVERABLES = [
@@ -56,25 +47,8 @@ const DELIVERABLES = [
   'Análise das medidas da obra',
   'Consideração da localização e do vento',
   'Observações sobre os fatores que podem alterar o peso',
-  'Relatório personalizado em PDF',
-];
-
-const TARGET_AUDIENCE = [
-  'Você trabalha com estruturas metálicas',
-  'Você fabrica ou monta galpões',
-  'Você é serralheiro ou metalúrgico',
-  'Você trabalha em uma construtora',
-  'Você precisa passar um orçamento antes de ter o projeto completo',
-  'Você quer reduzir o risco de errar o peso da estrutura',
-];
-
-const OFFER_INCLUDES = [
-  'Análise de uma obra',
-  'Relatório personalizado',
-  'Peso previsto da estrutura',
-  'Consumo previsto em kg/m²',
-  'Entrega em até 48 horas após o envio completo das informações',
-  'Bônus: tira-dúvidas direto com Lucas Leopoldo pelo WhatsApp',
+  'Relatório personalizado com a logo da sua empresa',
+  'Arquivo final em PDF',
 ];
 
 const METHOD_TERMS = [
@@ -92,6 +66,42 @@ const METHOD_TERMS = [
   },
 ];
 
+const TARGET_AUDIENCE = [
+  'Você trabalha com estruturas metálicas',
+  'Você fabrica ou monta galpões',
+  'Você é serralheiro ou metalúrgico',
+  'Você trabalha em uma construtora',
+  'Você precisa passar um orçamento antes de ter o projeto completo',
+  'Você quer reduzir o risco de errar o peso da estrutura',
+];
+
+const POST_PURCHASE_STEPS = [
+  'O cliente compra pela Hotmart.',
+  'A Hotmart libera o acesso ao produto.',
+  'O cliente acessa o formulário da obra.',
+  'O cliente envia medidas, croquis, imagens e arquivos.',
+  'A LL Engenharia analisa os dados.',
+  'O cliente recebe o relatório em PDF em até 48 horas depois do envio completo das informações.',
+  'O cliente pode enviar uma dúvida relacionada ao relatório pelo WhatsApp.',
+];
+
+const OFFER_INCLUDES = [
+  'Peso previsto da estrutura',
+  'Consumo previsto de aço por metro quadrado',
+  'Custo previsto do aço',
+  'Consideração dos parâmetros de vento da região',
+  'Relatório em PDF',
+  'Relatório com a logo da empresa',
+  'Uma dúvida relacionada ao relatório pelo WhatsApp',
+  'Entrega em até 48 horas após o envio completo dos dados',
+];
+
+interface NoticeState {
+  title: string;
+  variableName: string;
+  currentValue: string;
+}
+
 function getSocialIcon(id: (typeof SOCIAL_LINKS)[number]['id']) {
   switch (id) {
     case 'instagram':
@@ -106,40 +116,55 @@ function getSocialIcon(id: (typeof SOCIAL_LINKS)[number]['id']) {
 }
 
 export default function App() {
-  const [showCheckoutNotice, setShowCheckoutNotice] = useState(false);
+  const [notice, setNotice] = useState<NoticeState | null>(null);
 
   useEffect(() => {
-    if (!showCheckoutNotice) {
+    if (!notice) {
       return;
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setShowCheckoutNotice(false);
+        setNotice(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showCheckoutNotice]);
+  }, [notice]);
+
+  const openHotmartNotice = () => {
+    setNotice({
+      title: 'Link de checkout ainda não configurado',
+      variableName: 'HOTMART_CHECKOUT_URL',
+      currentValue: HOTMART_CHECKOUT_URL,
+    });
+  };
+
+  const handleSocialClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    link: (typeof SOCIAL_LINKS)[number],
+  ) => {
+    if (!isLinkConfigured(link.rawValue)) {
+      event.preventDefault();
+      setNotice({
+        title: `Link de ${link.label} ainda não configurado`,
+        variableName: link.varName,
+        currentValue: link.rawValue,
+      });
+    }
+  };
 
   return (
     <div id="topo" className="min-h-screen bg-obsidian text-[#F4F5F7]">
-      {/* 1. Cabeçalho */}
-      <Header onUnconfiguredCheckout={() => setShowCheckoutNotice(true)} />
-
       <main>
-        {/* 2. Seção principal (Hero) */}
-        <section className="relative border-b border-steel-border bg-obsidian">
-          <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        {/* 1. Seção principal (sem barra de navegação superior; logo discreta no conteúdo) */}
+        <section className="border-b border-steel-border bg-obsidian">
+          <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+            <div className="mb-8 sm:mb-10">
+              <BrandMark compact />
+            </div>
+
             <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="flex flex-col justify-center lg:col-span-6">
-                <p className="mb-4 text-[13px] font-medium tracking-wide text-gold">
-                  O Mapa da Sua Obra
-                  <span className="mx-2 text-steel-strong" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="text-steel-muted">Análise preliminar de estruturas metálicas</span>
-                </p>
-
                 <h1 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white">
                   Você pode estar passando um orçamento errado para o seu cliente.
                 </h1>
@@ -148,23 +173,12 @@ export default function App() {
                   Descubra quanto aço sua obra pode consumir antes de fechar negócio.
                 </p>
 
-                <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-steel-muted sm:text-[16px]">
-                  Um erro no peso da estrutura pode comprometer todo o lucro da obra. Com O Mapa da Sua Obra, você envia os dados da construção e recebe uma análise personalizada para usar no seu orçamento preliminar.
-                </p>
-
-                <div className="mt-8 flex flex-col items-start gap-4">
+                <div className="mt-8 flex flex-col items-start">
                   <CheckoutButton
                     label="QUERO ANALISAR MINHA OBRA"
                     size="lg"
-                    onUnconfiguredClick={() => setShowCheckoutNotice(true)}
+                    onUnconfiguredClick={openHotmartNotice}
                   />
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-steel-muted">
-                    <span>{OFFER.scopeLine}</span>
-                    <span className="text-steel-strong" aria-hidden="true">
-                      ·
-                    </span>
-                    <span>{OFFER.deliveryLine}</span>
-                  </div>
                 </div>
               </div>
 
@@ -181,7 +195,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. Seção do problema */}
+        {/* 2. Seção do problema */}
         <section className="border-b border-steel-border bg-surface">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
@@ -215,44 +229,72 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. Seção da solução */}
-        <section id="como-funciona" className="scroll-mt-0 border-b border-steel-border bg-obsidian">
+        {/* 3. Apresentação do produto */}
+        <section className="border-b border-steel-border bg-obsidian">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="max-w-[66ch]">
               <p className="text-[13px] font-medium tracking-wide text-gold">
-                Como funciona
+                Apresentação do serviço
               </p>
               <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white">
                 O Mapa da Sua Obra
               </h2>
               <p className="mt-5 text-[16px] leading-[1.72] text-steel-light">
-                Você envia os dados principais da obra. A LL Engenharia analisa as medidas, o tipo de cobertura, as características da estrutura, a localização e a ação do vento na região.
+                Você envia os dados principais da construção. A LL Engenharia analisa as medidas, o tipo de cobertura, as características da estrutura, a localização e a ação do vento na região.
               </p>
               <p className="mt-4 text-[15.5px] leading-[1.72] text-steel-muted">
                 A análise também pode ser comparada com projetos reais de galpões do portfólio da LL Engenharia, quando houver uma referência compatível.
               </p>
             </div>
+          </div>
+        </section>
 
-            <div className="mt-12 grid grid-cols-1 gap-px border border-steel-border bg-steel-border md:grid-cols-3">
-              {STEPS.map((step) => (
-                <div key={step.number} className="flex flex-col bg-surface p-7 sm:p-8">
-                  <span className="font-mono text-[13px] font-semibold text-gold tabular-nums">
-                    Etapa {step.number}
-                  </span>
-                  <h3 className="mt-4 font-display text-[19px] font-bold leading-snug text-white">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.68] text-steel-muted">
-                    {step.description}
+        {/* 4. Bônus de lançamento (única seção de bônus) */}
+        <section className="border-b border-steel-border bg-surface">
+          <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-6">
+                <p className="text-[13px] font-medium tracking-wide text-gold">
+                  Condição de lançamento
+                </p>
+                <h2 className="mt-3 font-display text-[clamp(1.7rem,2.8vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.02em] text-white">
+                  Bônus de lançamento
+                </h2>
+                <div className="mt-5 max-w-[56ch] space-y-4 text-[15.5px] leading-[1.72] text-steel-light sm:text-[16px]">
+                  <p>
+                    Além do relatório da sua obra, você recebe o documento personalizado com a logo da sua empresa.
+                  </p>
+                  <p>
+                    Depois da entrega, você também poderá enviar uma dúvida relacionada à análise recebida diretamente ao Lucas Leopoldo pelo WhatsApp.
                   </p>
                 </div>
-              ))}
+              </div>
+
+              <div className="lg:col-span-6">
+                <ul className="divide-y divide-steel-border border-t border-b border-steel-border">
+                  {LAUNCH_BONUS_ITEMS.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-4 py-4 text-[15.5px] font-medium leading-relaxed text-[#F4F5F7]"
+                    >
+                      <Check
+                        className="mt-1 h-[18px] w-[18px] shrink-0 text-gold"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-[13px] leading-relaxed text-steel-muted">
+                  Importante: a dúvida deve estar relacionada à obra analisada e ao relatório entregue. Este bônus não inclui atendimento ilimitado.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 5. Seção do que o cliente recebe */}
-        <section id="o-que-voce-recebe" className="scroll-mt-0 border-b border-steel-border bg-surface">
+        {/* 5. O que você recebe */}
+        <section className="border-b border-steel-border bg-obsidian">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
@@ -277,11 +319,6 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
-
-                <div className="mt-7 flex items-center gap-2.5 text-[13.5px] text-steel-muted">
-                  <FileText className="h-4 w-4 shrink-0 text-steel-light" aria-hidden="true" />
-                  <span>{OFFER.deliveryLine}</span>
-                </div>
               </div>
 
               <div className="lg:col-span-6">
@@ -291,8 +328,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. Seção do diferencial */}
-        <section className="border-b border-steel-border bg-obsidian">
+        {/* 6. Diferencial */}
+        <section className="border-b border-steel-border bg-surface">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-7">
@@ -325,8 +362,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* 7. Seção sobre Lucas */}
-        <section id="quem-analisa" className="scroll-mt-0 border-b border-steel-border bg-surface">
+        {/* 7. Sobre Lucas Leopoldo */}
+        <section className="border-b border-steel-border bg-obsidian">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none">
@@ -376,8 +413,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* 8. Seção para quem é */}
-        <section className="border-b border-steel-border bg-obsidian">
+        {/* 8. Para quem é */}
+        <section className="border-b border-steel-border bg-surface">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5">
@@ -409,7 +446,42 @@ export default function App() {
           </div>
         </section>
 
-        {/* 9. Seção de limite do serviço */}
+        {/* 9. O que acontece depois da compra? */}
+        <section className="border-b border-steel-border bg-obsidian">
+          <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-5">
+                <p className="text-[13px] font-medium tracking-wide text-gold">
+                  Passo a passo
+                </p>
+                <h2 className="mt-3 font-display text-[clamp(1.7rem,2.9vw,2.35rem)] font-bold leading-[1.16] tracking-[-0.02em] text-white">
+                  O que acontece depois da compra?
+                </h2>
+                <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.7] text-steel-muted">
+                  Fluxo simples e objetivo desde a confirmação na Hotmart até o recebimento da análise e esclarecimento de dúvida.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7">
+                <ol className="divide-y divide-steel-border border-t border-b border-steel-border">
+                  {POST_PURCHASE_STEPS.map((step, index) => (
+                    <li
+                      key={step}
+                      className="flex items-baseline gap-5 py-4 text-[15.5px] leading-relaxed text-steel-light sm:text-[16px]"
+                    >
+                      <span className="font-mono text-[13px] font-semibold text-gold tabular-nums shrink-0">
+                        {index + 1}.
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 10. Limite do serviço */}
         <section className="border-b border-steel-border bg-surface">
           <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
             <div className="rounded-sm border border-steel-strong/80 bg-obsidian p-7 sm:p-10">
@@ -424,10 +496,10 @@ export default function App() {
                 </div>
                 <div className="space-y-4 text-[15.5px] leading-[1.72] text-steel-light lg:col-span-8">
                   <p>
-                    O produto inclui a análise de uma obra por compra. O relatório é destinado ao orçamento preliminar e não substitui o projeto estrutural executivo, o detalhamento para fabricação ou a responsabilidade técnica da obra.
+                    O relatório é destinado ao orçamento preliminar e não substitui o projeto estrutural executivo, o detalhamento para fabricação ou a responsabilidade técnica da obra.
                   </p>
                   <p className="text-steel-muted">
-                    Para analisar outra obra, será necessária uma nova compra.
+                    Para analisar outra construção, será necessária uma nova aquisição.
                   </p>
                 </div>
               </div>
@@ -435,63 +507,23 @@ export default function App() {
           </div>
         </section>
 
-        {/* Bônus incluído */}
-        <section className="border-b border-steel-border bg-obsidian">
-          <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
-                <p className="inline-flex items-center gap-2 text-[13px] font-medium tracking-wide text-gold">
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Bônus incluído</span>
-                </p>
-                <h2 className="mt-3 font-display text-[clamp(1.65rem,2.7vw,2.25rem)] font-bold leading-[1.16] tracking-[-0.02em] text-white">
-                  Tire suas dúvidas diretamente comigo pelo WhatsApp
-                </h2>
-                <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.72] text-steel-light">
-                  Além do relatório personalizado em PDF, você conta com um canal direto pelo WhatsApp para tirar dúvidas sobre os resultados da análise preliminar e conversar sobre os fatores que influenciam o consumo previsto de aço da sua obra.
-                </p>
-              </div>
-
-              <div className="lg:col-span-6">
-                <ul className="divide-y divide-steel-border border-t border-b border-steel-border">
-                  <li className="flex items-start gap-4 py-4 text-[15.5px] leading-relaxed text-steel-light">
-                    <Check className="mt-1 h-[18px] w-[18px] shrink-0 text-gold" aria-hidden="true" />
-                    <span>Contato direto com Lucas Leopoldo, sem intermediários</span>
-                  </li>
-                  <li className="flex items-start gap-4 py-4 text-[15.5px] leading-relaxed text-steel-light">
-                    <Check className="mt-1 h-[18px] w-[18px] shrink-0 text-gold" aria-hidden="true" />
-                    <span>Esclarecimento de dúvidas sobre o relatório entregue e as observações técnicas</span>
-                  </li>
-                  <li className="flex items-start gap-4 py-4 text-[15.5px] leading-relaxed text-steel-light">
-                    <Check className="mt-1 h-[18px] w-[18px] shrink-0 text-gold" aria-hidden="true" />
-                    <span>Mais clareza na hora de montar o preço e negociar com o seu cliente</span>
-                  </li>
-                </ul>
-                <p className="mt-4 text-[13px] text-steel-muted">
-                  Incluído sem custo adicional na análise da sua obra. O contato é referente à obra analisada.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 10. Seção da oferta */}
-        <section id="oferta" className="scroll-mt-0 border-b border-steel-border bg-surface">
+        {/* 11. Oferta final */}
+        <section id="oferta" className="border-b border-steel-border bg-obsidian">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="overflow-hidden rounded-sm border border-steel-border border-t-2 border-t-gold bg-obsidian">
+            <div className="overflow-hidden rounded-sm border border-steel-border border-t-2 border-t-gold bg-surface">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
-                  <p className="text-[13px] font-medium tracking-wide text-gold">
+                  <h2 className="font-display text-[clamp(1.75rem,3vw,2.45rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white">
                     {OFFER.productName}
-                  </p>
-                  <h2 className="mt-3 font-display text-[clamp(1.7rem,2.9vw,2.4rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white">
-                    Descubra quanto aço sua obra pode consumir
                   </h2>
-                  <p className="mt-4 max-w-[50ch] text-[15.5px] leading-[1.7] text-steel-light">
-                    Envie os dados da sua obra e receba um relatório personalizado em PDF.
+                  <p className="mt-3 text-[16px] leading-[1.6] text-steel-light">
+                    Análise personalizada de uma obra metálica.
                   </p>
 
-                  <ul className="mt-8 space-y-3 border-t border-steel-border pt-7">
+                  <p className="mt-7 text-[13px] font-medium tracking-wide text-gold">
+                    O cliente recebe:
+                  </p>
+                  <ul className="mt-4 space-y-3 border-t border-steel-border pt-6">
                     {OFFER_INCLUDES.map((item) => (
                       <li
                         key={item}
@@ -508,39 +540,30 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-col justify-center border-t border-steel-border bg-surface-elevated p-7 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-12">
-                  <p className="text-[13px] font-medium text-steel-muted">
-                    Valor por obra analisada
-                  </p>
-                  <p className="mt-2 font-mono text-[clamp(2.5rem,4.5vw,3.35rem)] font-semibold leading-none tracking-tight text-white tabular-nums">
+                  <p className="font-mono text-[clamp(2.5rem,4.5vw,3.35rem)] font-semibold leading-none tracking-tight text-white tabular-nums">
                     {OFFER.price}
                   </p>
-                  <p className="mt-3 text-[13.5px] text-steel-muted">
-                    Pagamento único · Uma obra por compra
-                  </p>
+                  <div className="mt-4 space-y-1 text-[14.5px] text-steel-light">
+                    <p>Pagamento único.</p>
+                    <p className="text-steel-muted">Uma obra por compra.</p>
+                  </div>
 
                   <div className="mt-8">
                     <CheckoutButton
                       label="QUERO O MAPA DA MINHA OBRA"
                       size="lg"
                       fullWidth
-                      onUnconfiguredClick={() => setShowCheckoutNotice(true)}
+                      onUnconfiguredClick={openHotmartNotice}
                     />
                   </div>
-
-                  <p className="mt-4 text-[12.5px] leading-relaxed text-steel-muted">
-                    Você será direcionado ao checkout da Hotmart. Após a confirmação, você receberá acesso ao formulário técnico para envio dos dados da obra.
-                  </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 11. Perguntas frequentes */}
-        <section
-          id="perguntas-frequentes"
-          className="scroll-mt-0 border-b border-steel-border bg-obsidian"
-        >
+        {/* 12. Perguntas frequentes */}
+        <section className="border-b border-steel-border bg-surface">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-4">
@@ -551,7 +574,7 @@ export default function App() {
                   Perguntas frequentes
                 </h2>
                 <p className="mt-4 text-[15px] leading-[1.68] text-steel-muted">
-                  Informações objetivas sobre o funcionamento da análise preliminar e entrega do relatório.
+                  Informações objetivas sobre o escopo da análise preliminar.
                 </p>
               </div>
               <div className="lg:col-span-8">
@@ -562,8 +585,8 @@ export default function App() {
         </section>
       </main>
 
-      {/* 12. Rodapé */}
-      <footer className="bg-surface">
+      {/* 13. Rodapé */}
+      <footer className="bg-obsidian">
         <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
             <div>
@@ -582,19 +605,23 @@ export default function App() {
                 Canais de contato
               </p>
               <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-                {SOCIAL_LINKS.map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={link.href}
-                      target={link.id === 'email' ? undefined : '_blank'}
-                      rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
-                      className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-steel-light transition-colors duration-150 hover:text-gold"
-                    >
-                      {getSocialIcon(link.id)}
-                      <span>{link.label}</span>
-                    </a>
-                  </li>
-                ))}
+                {SOCIAL_LINKS.map((link) => {
+                  const configured = isLinkConfigured(link.rawValue);
+                  return (
+                    <li key={link.id}>
+                      <a
+                        href={configured ? link.href : '#'}
+                        target={configured && link.id !== 'email' ? '_blank' : undefined}
+                        rel={configured && link.id !== 'email' ? 'noopener noreferrer' : undefined}
+                        onClick={(event) => handleSocialClick(event, link)}
+                        className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-steel-light transition-colors duration-150 hover:text-gold"
+                      >
+                        {getSocialIcon(link.id)}
+                        <span>{link.label}</span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -605,14 +632,14 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Aviso discreto exibido apenas enquanto HOTMART_CHECKOUT_URL estiver com o valor de exemplo */}
-      {showCheckoutNotice && (
+      {/* Aviso discreto exibido apenas enquanto o link selecionado não for substituído */}
+      {notice && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="checkout-notice-title"
+          aria-labelledby="link-notice-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setShowCheckoutNotice(false)}
+          onClick={() => setNotice(null)}
         >
           <div
             className="w-full max-w-md rounded-sm border border-steel-strong bg-surface p-6 sm:p-7"
@@ -620,14 +647,14 @@ export default function App() {
           >
             <div className="flex items-start justify-between gap-4">
               <h2
-                id="checkout-notice-title"
+                id="link-notice-title"
                 className="font-display text-[19px] font-bold text-white"
               >
-                Link da Hotmart ainda não configurado
+                {notice.title}
               </h2>
               <button
                 type="button"
-                onClick={() => setShowCheckoutNotice(false)}
+                onClick={() => setNotice(null)}
                 aria-label="Fechar aviso"
                 className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-steel-border text-steel-muted transition-colors hover:border-steel-strong hover:text-white cursor-pointer"
               >
@@ -635,18 +662,22 @@ export default function App() {
               </button>
             </div>
             <p className="mt-3 text-[14.5px] leading-relaxed text-steel-light">
-              Este botão está conectado à variável{' '}
+              Atualize a constante{' '}
               <code className="rounded-sm bg-obsidian px-1.5 py-0.5 font-mono text-[12.5px] text-gold">
-                HOTMART_CHECKOUT_URL
-              </code>
-              . Substitua o valor provisório pelo endereço real do checkout para ativar o redirecionamento.
+                {notice.variableName}
+              </code>{' '}
+              em{' '}
+              <code className="rounded-sm bg-obsidian px-1.5 py-0.5 font-mono text-[12.5px] text-steel-light">
+                src/config/siteConfig.ts
+              </code>{' '}
+              com o endereço oficial.
             </p>
             <div className="mt-4 rounded-sm border border-steel-border bg-obsidian px-3.5 py-2.5 font-mono text-[12px] text-steel-muted break-all">
-              {HOTMART_CHECKOUT_URL}
+              {notice.currentValue}
             </div>
             <button
               type="button"
-              onClick={() => setShowCheckoutNotice(false)}
+              onClick={() => setNotice(null)}
               className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-sm bg-gold px-5 py-2.5 font-display text-[14px] font-bold text-[#0B0C0E] transition-colors hover:bg-gold-hover cursor-pointer"
             >
               Entendi

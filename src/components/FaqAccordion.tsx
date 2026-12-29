@@ -12,18 +12,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'substitui-projeto',
     question: 'O relatório substitui um projeto estrutural?',
     answer:
-      'Não. O relatório serve para orçamento preliminar. Ele não substitui o projeto estrutural, o detalhamento técnico ou a responsabilidade técnica da obra.',
-  },
-  {
-    id: 'quantas-obras',
-    question: 'Quantas obras estão incluídas?',
-    answer: 'Uma obra por compra.',
-  },
-  {
-    id: 'prazo-entrega',
-    question: 'Quanto tempo demora?',
-    answer:
-      'Até 48 horas depois que todas as informações necessárias forem recebidas.',
+      'Não. O documento serve para orçamento preliminar. Ele não substitui o projeto estrutural, o detalhamento técnico ou a responsabilidade técnica da obra.',
   },
   {
     id: 'tipo-de-obra',
@@ -32,16 +21,22 @@ const FAQ_ITEMS: FaqItem[] = [
       'Galpões e estruturas metálicas convencionais, desde que os dados enviados sejam suficientes para a análise. Estruturas especiais podem exigir uma avaliação separada.',
   },
   {
-    id: 'apos-a-compra',
-    question: 'O que acontece depois da compra?',
-    answer:
-      'Você receberá acesso ao produto na Hotmart e encontrará o link para preencher o formulário da obra. Depois do envio completo das informações, a análise será preparada e entregue em PDF.',
-  },
-  {
     id: 'preciso-projeto-pronto',
     question: 'Preciso ter o projeto pronto?',
     answer:
       'Não necessariamente. Você pode enviar as medidas, um croqui, imagens ou os arquivos disponíveis. Quanto melhores forem os dados enviados, melhor será a análise.',
+  },
+  {
+    id: 'duvida-whatsapp',
+    question: 'Como funciona a dúvida pelo WhatsApp?',
+    answer:
+      'Após a entrega do PDF, você pode enviar uma dúvida objetiva relacionada à obra analisada e aos dados apresentados no documento. Não inclui atendimento ilimitado.',
+  },
+  {
+    id: 'mais-de-uma-obra',
+    question: 'Posso incluir mais de uma estrutura no mesmo pedido?',
+    answer:
+      'Não. Cada contratação cobre apenas uma construção específica. Para avaliar outra obra, é necessário fazer uma nova compra.',
   },
 ];
 

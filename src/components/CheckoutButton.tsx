@@ -1,6 +1,6 @@
 import {ArrowUpRight} from 'lucide-react';
 import type {MouseEvent} from 'react';
-import {HOTMART_CHECKOUT_URL, isHotmartConfigured} from '../config/siteConfig';
+import {HOTMART_CHECKOUT_URL, isLinkConfigured} from '../config/siteConfig';
 
 interface CheckoutButtonProps {
   label: string;
@@ -19,7 +19,7 @@ export function CheckoutButton({
   onUnconfiguredClick,
   className = '',
 }: CheckoutButtonProps) {
-  const configured = isHotmartConfigured(HOTMART_CHECKOUT_URL);
+  const configured = isLinkConfigured(HOTMART_CHECKOUT_URL);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!configured) {
@@ -36,7 +36,7 @@ export function CheckoutButton({
 
   return (
     <a
-      href={HOTMART_CHECKOUT_URL}
+      href={configured ? HOTMART_CHECKOUT_URL : '#oferta'}
       target={configured ? '_blank' : undefined}
       rel={configured ? 'noopener noreferrer' : undefined}
       onClick={handleClick}
