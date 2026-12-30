@@ -5,14 +5,11 @@
 
 import {
   Check,
-  Clock,
   Instagram,
   Linkedin,
   Mail,
   MessageCircle,
-  X,
 } from 'lucide-react';
-import {type MouseEvent, useEffect, useState} from 'react';
 import {BrandMark} from './components/BrandMark';
 import {CheckoutButton} from './components/CheckoutButton';
 import {FaqAccordion} from './components/FaqAccordion';
@@ -24,7 +21,6 @@ import {
   ASSETS,
   OFFER,
   SOCIAL_LINKS,
-  isLinkConfigured,
 } from './config/siteConfig';
 
 const DELIVERABLES = [
@@ -37,19 +33,18 @@ const DELIVERABLES = [
   'Relatório personalizado com a logo da sua empresa',
 ];
 
-const BONUS_1_ITEMS = [
-  'Contato direto comigo',
-  'Explicação dos resultados da análise',
-  'Orientação sobre os dados apresentados',
+const OFFER_MAIN_ITEMS = [
+  'Análise do consumo de aço da sua obra',
+  'Relatório personalizado em PDF com a logo da sua empresa',
+  'Entrega em até 48 horas depois que eu receber todos os dados',
 ];
 
-const MODEL_3D_BENEFITS = [
+const MODEL_3D_ITEMS = [
   'Modelo personalizado com as medidas informadas',
   'Estrutura representada em barras',
   'Página exclusiva para visualizar o modelo',
   'Visualização interativa em 3D',
   'Possibilidade de girar e aproximar a estrutura',
-  'Recurso para apresentar melhor a proposta ao seu cliente',
 ];
 
 const TARGET_AUDIENCE = [
@@ -59,15 +54,6 @@ const TARGET_AUDIENCE = [
   'Trabalha em uma construtora',
   'Precisa passar um orçamento antes de ter o projeto completo',
   'Quer reduzir o risco de errar o peso da estrutura',
-];
-
-const OFFER_INCLUDES = [
-  'Análise de uma obra',
-  'Relatório personalizado em PDF',
-  'Logo da sua empresa no relatório',
-  'Conversa particular comigo pelo WhatsApp',
-  'Modelo 3D interativo da sua estrutura',
-  'Entrega em até 48 horas depois que eu receber todos os dados',
 ];
 
 const AFTER_PURCHASE_STEPS = [
@@ -80,55 +66,20 @@ const AFTER_PURCHASE_STEPS = [
   'Você pode falar comigo para entender melhor os resultados da análise.',
 ];
 
-interface NoticeState {
-  title: string;
-  variableName: string;
-  currentValue: string;
-}
-
 function getSocialIcon(id: (typeof SOCIAL_LINKS)[number]['id']) {
   switch (id) {
     case 'instagram':
-      return <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <Instagram className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />;
     case 'linkedin':
-      return <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <Linkedin className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />;
     case 'whatsapp':
-      return <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <MessageCircle className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />;
     case 'email':
-      return <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />;
   }
 }
 
 export default function App() {
-  const [notice, setNotice] = useState<NoticeState | null>(null);
-
-  useEffect(() => {
-    if (!notice) {
-      return;
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setNotice(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [notice]);
-
-  const handleSocialClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    link: (typeof SOCIAL_LINKS)[number],
-  ) => {
-    if (!isLinkConfigured(link.rawValue)) {
-      event.preventDefault();
-      setNotice({
-        title: `Link de ${link.label} ainda não configurado`,
-        variableName: link.varName,
-        currentValue: link.rawValue,
-      });
-    }
-  };
-
   return (
     <div id="topo" className="min-h-screen bg-obsidian text-[#F4F5F7]">
       <main>
@@ -383,106 +334,8 @@ export default function App() {
           </Reveal>
         </section>
 
-        {/* SEÇÃO BÔNUS DE LANÇAMENTO */}
-        <section className="border-b border-gold/30 bg-obsidian">
-          <Reveal className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="max-w-[66ch]">
-              <span className="inline-flex items-center border border-gold bg-gold-dark px-3.5 py-1.5 font-display text-[12px] font-bold tracking-[0.06em] text-gold-hover">
-                BÔNUS DE LANÇAMENTO
-              </span>
-              <h2 className="mt-5 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white">
-                Além do relatório, você recebe estes bônus
-              </h2>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-              {/* BÔNUS 1 */}
-              <div className="flex flex-col rounded-sm border border-gold/45 bg-surface p-7 sm:p-9 lg:col-span-5">
-                <p className="font-mono text-[12px] font-semibold tracking-wide text-gold">
-                  BÔNUS 1
-                </p>
-                <h3 className="mt-3 font-display text-[22px] font-bold leading-snug text-white">
-                  Conversa particular comigo pelo WhatsApp
-                </h3>
-                <p className="mt-4 text-[15.5px] leading-[1.7] text-steel-light">
-                  Depois que{' '}
-                  <span className="font-medium text-gold-hover">
-                    eu te entregar
-                  </span>{' '}
-                  o relatório, você poderá conversar diretamente comigo pelo
-                  WhatsApp para entender melhor os resultados da sua obra.
-                </p>
-
-                <ul className="mt-7 space-y-3.5 border-t border-steel-border pt-6">
-                  {BONUS_1_ITEMS.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-[15px] leading-relaxed text-[#F4F5F7]"
-                    >
-                      <MessageCircle
-                        className="mt-1 h-4 w-4 shrink-0 text-gold"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* BÔNUS 2 */}
-              <div className="flex flex-col rounded-sm border border-gold/45 bg-surface p-7 sm:p-9 lg:col-span-7">
-                <p className="font-mono text-[12px] font-semibold tracking-wide text-gold">
-                  BÔNUS 2
-                </p>
-                <h3 className="mt-3 font-display text-[22px] font-bold leading-snug text-white">
-                  Modelo 3D interativo da sua estrutura
-                </h3>
-                <div className="mt-4 space-y-3 text-[15.5px] leading-[1.7] text-steel-light">
-                  <p>
-                    Eu preparo um modelo 3D personalizado em barras com base nas
-                    medidas e características que você me enviar.
-                  </p>
-                  <p>
-                    Você recebe acesso a uma página exclusiva da sua obra, onde
-                    poderá visualizar o modelo, girar a estrutura, aproximar a
-                    imagem e utilizar essa representação na apresentação da sua
-                    proposta.
-                  </p>
-                </div>
-
-                <div className="mt-6">
-                  <Model3DPreview />
-                </div>
-
-                <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-steel-border pt-5 text-[14.5px] leading-relaxed text-[#F4F5F7] sm:grid-cols-2">
-                  {MODEL_3D_BENEFITS.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check
-                        className="mt-1 h-4 w-4 shrink-0 text-gold"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="mt-6 rounded-sm border border-gold/40 bg-gold-dark px-4 py-3.5 text-[14.5px] font-medium leading-relaxed text-white">
-                  “Eu preparo o modelo da sua estrutura e entrego um link
-                  exclusivo para você visualizar e apresentar a obra.”
-                </p>
-
-                <p className="mt-4 text-[13px] leading-relaxed text-steel-muted">
-                  Trata-se de uma representação visual personalizada da
-                  estrutura para apoio comercial. Não é um projeto estrutural e
-                  não deve ser utilizada para fabricação ou montagem.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
         {/* SEÇÃO QUEM SOU EU */}
-        <section className="border-b border-steel-border bg-surface">
+        <section className="border-b border-steel-border bg-obsidian">
           <Reveal className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none">
@@ -572,7 +425,7 @@ export default function App() {
         </section>
 
         {/* SEÇÃO PARA QUEM É */}
-        <section className="border-b border-steel-border bg-obsidian">
+        <section className="border-b border-steel-border bg-surface">
           <Reveal className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5">
@@ -601,33 +454,104 @@ export default function App() {
           </Reveal>
         </section>
 
-        {/* SEÇÃO DA OFERTA */}
-        <section id="oferta" className="border-b border-steel-border bg-surface">
+        {/* SEÇÃO DA OFERTA (fundo preto com área visual separada para os bônus) */}
+        <section id="oferta" className="border-b border-steel-border bg-obsidian">
           <Reveal className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="overflow-hidden rounded-sm border border-steel-border border-t-2 border-t-gold bg-obsidian">
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
-                  <h2 className="font-display text-[clamp(1.75rem,3vw,2.45rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white">
-                    Eu vou analisar a sua obra para você.
-                  </h2>
-                  <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-steel-light">
-                    Você me encaminha os dados da obra.{' '}
-                    <span className="font-semibold text-gold-hover">
-                      Eu analiso
-                    </span>{' '}
-                    as informações e{' '}
-                    <span className="font-semibold text-gold-hover">
-                      te entrego
-                    </span>{' '}
-                    um relatório personalizado para apoiar o seu orçamento.
-                  </p>
+            <div className="max-w-[68ch]">
+              <h2 className="font-display text-[clamp(1.8rem,3.1vw,2.55rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white">
+                Eu vou analisar a sua obra para você.
+              </h2>
+              <p className="mt-4 text-[16px] leading-[1.72] text-steel-light">
+                Você me encaminha os dados da obra.{' '}
+                <span className="font-semibold text-gold-hover">
+                  Eu analiso
+                </span>{' '}
+                as informações e{' '}
+                <span className="font-semibold text-gold-hover">
+                  te entrego
+                </span>{' '}
+                um relatório personalizado para apoiar o seu orçamento.
+              </p>
+            </div>
 
-                  <ul className="mt-8 space-y-3 border-t border-steel-border pt-7">
-                    {OFFER_INCLUDES.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 text-[15px] leading-relaxed text-steel-light"
-                      >
+            {/* Itens principais da entrega */}
+            <ul className="mt-8 divide-y divide-steel-border border-t border-b border-steel-border">
+              {OFFER_MAIN_ITEMS.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3.5 py-4 text-[16px] font-medium leading-relaxed text-[#F4F5F7]"
+                >
+                  <Check
+                    className="mt-1 h-[18px] w-[18px] shrink-0 text-gold"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Área visual separada para os bônus */}
+            <div className="mt-12 rounded-sm border border-gold/55 bg-gold-dark/60 p-6 sm:p-8 lg:p-10">
+              <div className="mb-8 flex flex-col gap-2">
+                <h3 className="inline-flex items-center gap-2 font-display text-[clamp(1.4rem,2.4vw,1.9rem)] font-bold tracking-[-0.015em] text-gold-hover">
+                  <span aria-hidden="true">🎁</span>
+                  <span>Bônus de lançamento</span>
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+                {/* Bônus 1 — cartão separado */}
+                <div className="flex flex-col rounded-sm border border-gold/45 bg-obsidian p-6 sm:p-8 lg:col-span-5">
+                  <p className="font-mono text-[12px] font-semibold tracking-wide text-gold">
+                    Bônus 1
+                  </p>
+                  <h4 className="mt-3 font-display text-[20px] font-bold leading-snug text-gold-hover sm:text-[21px]">
+                    <span aria-hidden="true" className="mr-1.5">
+                      🎁
+                    </span>
+                    Conversa particular comigo pelo WhatsApp
+                  </h4>
+                  <p className="mt-4 text-[15.5px] leading-[1.72] text-steel-light">
+                    Depois que{' '}
+                    <span className="font-medium text-gold-hover">
+                      eu te entregar
+                    </span>{' '}
+                    o relatório, você poderá conversar diretamente comigo pelo
+                    WhatsApp para entender melhor os resultados da sua obra.
+                  </p>
+                </div>
+
+                {/* Bônus 2 — cartão separado */}
+                <div className="flex flex-col rounded-sm border border-gold/45 bg-obsidian p-6 sm:p-8 lg:col-span-7">
+                  <p className="font-mono text-[12px] font-semibold tracking-wide text-gold">
+                    Bônus 2
+                  </p>
+                  <h4 className="mt-3 font-display text-[20px] font-bold leading-snug text-gold-hover sm:text-[21px]">
+                    <span aria-hidden="true" className="mr-1.5">
+                      🎁
+                    </span>
+                    Modelo 3D interativo da sua estrutura
+                  </h4>
+                  <div className="mt-4 space-y-3 text-[15.5px] leading-[1.72] text-steel-light">
+                    <p>
+                      Eu preparo um modelo 3D personalizado em barras com base
+                      nas medidas e características que você me enviar.
+                    </p>
+                    <p>
+                      Você recebe acesso a uma página exclusiva da sua obra,
+                      onde poderá girar a estrutura, aproximar a imagem e
+                      utilizar essa representação na apresentação da sua
+                      proposta.
+                    </p>
+                  </div>
+
+                  <div className="mt-6">
+                    <Model3DPreview />
+                  </div>
+
+                  <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-steel-border pt-5 text-[14.5px] leading-relaxed text-[#F4F5F7] sm:grid-cols-2">
+                    {MODEL_3D_ITEMS.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
                         <Check
                           className="mt-1 h-4 w-4 shrink-0 text-gold"
                           aria-hidden="true"
@@ -637,36 +561,30 @@ export default function App() {
                     ))}
                   </ul>
                 </div>
+              </div>
+            </div>
 
-                <div className="flex flex-col justify-center border-t border-steel-border bg-surface-elevated p-7 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-12">
-                  <p className="font-mono text-[clamp(2.65rem,4.8vw,3.5rem)] font-semibold leading-none tracking-tight text-gold-hover tabular-nums">
+            {/* Bloco de preço e botão principal */}
+            <div className="mt-10 overflow-hidden rounded-sm border border-steel-border border-t-2 border-t-gold bg-surface p-7 sm:p-10">
+              <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+                <div>
+                  <p className="font-mono text-[clamp(2.75rem,5vw,3.65rem)] font-semibold leading-none tracking-tight text-gold-hover tabular-nums">
                     {OFFER.price}
                   </p>
-                  <div className="mt-4 space-y-1 text-[14.5px]">
+                  <div className="mt-3 space-y-0.5 text-[15px]">
                     <p className="text-steel-light">Pagamento único.</p>
                     <p className="font-medium text-gold-hover">
                       Uma obra por compra.
                     </p>
                   </div>
+                </div>
 
-                  <div className="mt-7 flex items-start gap-2.5 rounded-sm border border-gold/45 bg-gold-dark px-4 py-3 text-[13.5px] leading-relaxed text-white">
-                    <Clock
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-hover"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      Você pode me enviar os dados da sua obra e receber o
-                      relatório em até 48 horas.
-                    </span>
-                  </div>
-
-                  <div className="mt-6">
-                    <CheckoutButton
-                      label="QUERO O MAPA DA MINHA OBRA"
-                      size="lg"
-                      fullWidth
-                    />
-                  </div>
+                <div className="w-full md:w-auto md:min-w-[320px]">
+                  <CheckoutButton
+                    label="QUERO O MAPA DA MINHA OBRA"
+                    size="lg"
+                    fullWidth
+                  />
                 </div>
               </div>
             </div>
@@ -674,7 +592,7 @@ export default function App() {
         </section>
 
         {/* SEÇÃO DEPOIS DA COMPRA */}
-        <section className="border-b border-steel-border bg-obsidian">
+        <section className="border-b border-steel-border bg-surface">
           <Reveal className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5">
@@ -703,7 +621,7 @@ export default function App() {
         </section>
 
         {/* PERGUNTAS FREQUENTES */}
-        <section className="border-b border-steel-border bg-surface">
+        <section className="border-b border-steel-border bg-obsidian">
           <Reveal className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-4">
@@ -720,7 +638,7 @@ export default function App() {
       </main>
 
       {/* RODAPÉ */}
-      <footer className="bg-obsidian">
+      <footer className="bg-surface">
         <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
             <div>
@@ -738,24 +656,29 @@ export default function App() {
               <p className="text-[12.5px] font-medium tracking-wide text-steel-muted">
                 Meus contatos
               </p>
-              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-                {SOCIAL_LINKS.map((link) => {
-                  const configured = isLinkConfigured(link.rawValue);
-                  return (
-                    <li key={link.id}>
-                      <a
-                        href={configured ? link.href : '#'}
-                        target={configured && link.id !== 'email' ? '_blank' : undefined}
-                        rel={configured && link.id !== 'email' ? 'noopener noreferrer' : undefined}
-                        onClick={(event) => handleSocialClick(event, link)}
-                        className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-steel-light transition-colors duration-150 hover:text-gold"
-                      >
+              <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2">
+                {SOCIAL_LINKS.map((link) => (
+                  <li key={link.id}>
+                    <a
+                      href={link.href}
+                      target={link.id === 'email' ? undefined : '_blank'}
+                      rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
+                      className="group inline-flex min-h-[44px] items-center gap-3 text-left transition-colors duration-150"
+                    >
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-steel-border bg-obsidian transition-colors group-hover:border-gold/60">
                         {getSocialIcon(link.id)}
-                        <span>{link.label}</span>
-                      </a>
-                    </li>
-                  );
-                })}
+                      </span>
+                      <span className="flex flex-col leading-tight">
+                        <span className="text-[13px] font-semibold text-white transition-colors group-hover:text-gold-hover">
+                          {link.label}
+                        </span>
+                        <span className="mt-0.5 text-[13px] text-steel-muted transition-colors group-hover:text-steel-light">
+                          {link.detail}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -768,60 +691,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* Aviso discreto exibido apenas enquanto uma variável ainda estiver com o texto de exemplo */}
-      {notice && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="link-notice-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setNotice(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-sm border border-steel-strong bg-surface p-6 sm:p-7"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <h2
-                id="link-notice-title"
-                className="font-display text-[19px] font-bold text-white"
-              >
-                {notice.title}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setNotice(null)}
-                aria-label="Fechar aviso"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-steel-border text-steel-muted transition-colors hover:border-steel-strong hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-steel-light">
-              Atualize a constante{' '}
-              <code className="rounded-sm bg-obsidian px-1.5 py-0.5 font-mono text-[12.5px] text-gold">
-                {notice.variableName}
-              </code>{' '}
-              em{' '}
-              <code className="rounded-sm bg-obsidian px-1.5 py-0.5 font-mono text-[12.5px] text-steel-light">
-                src/config/siteConfig.ts
-              </code>{' '}
-              com o endereço oficial.
-            </p>
-            <div className="mt-4 rounded-sm border border-steel-border bg-obsidian px-3.5 py-2.5 font-mono text-[12px] text-steel-muted break-all">
-              {notice.currentValue}
-            </div>
-            <button
-              type="button"
-              onClick={() => setNotice(null)}
-              className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-sm bg-gold px-5 py-2.5 font-display text-[14px] font-bold text-[#0B0C0E] transition-colors hover:bg-gold-hover cursor-pointer"
-            >
-              Entendi
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

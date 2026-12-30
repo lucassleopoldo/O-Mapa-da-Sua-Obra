@@ -6,10 +6,10 @@ import galpaoImg from '../assets/images/galpao_alma_cheia_1798485287896.jpg';
  * Substitua os valores abaixo pelos seus endereços reais.
  */
 export const HOTMART_CHECKOUT_URL = "https://pay.hotmart.com/U109248913K";
-export const WHATSAPP_URL = "COLE_AQUI_O_LINK_REAL_DO_WHATSAPP";
-export const INSTAGRAM_URL = "COLE_AQUI_O_LINK_REAL_DO_INSTAGRAM";
-export const LINKEDIN_URL = "COLE_AQUI_O_LINK_REAL_DO_LINKEDIN";
-export const EMAIL_CONTATO = "COLE_AQUI_O_EMAIL_REAL";
+export const WHATSAPP_URL = "https://wa.me/5566996090977";
+export const INSTAGRAM_URL = "https://www.instagram.com/lucas.s.leopoldo/";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/lucas-leopoldo/";
+export const EMAIL_CONTATO = "lucassleopoldo1@gmail.com";
 
 export function isLinkConfigured(value: string): boolean {
   const trimmed = value.trim();
@@ -38,32 +38,28 @@ export const ASSETS = {
  */
 export const SOCIAL_LINKS = [
   {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    detail: '(66) 99609-0977',
+    href: WHATSAPP_URL,
+  },
+  {
     id: 'instagram',
     label: 'Instagram',
-    varName: 'INSTAGRAM_URL',
-    rawValue: INSTAGRAM_URL,
+    detail: '@lucas.s.leopoldo',
     href: INSTAGRAM_URL,
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    varName: 'LINKEDIN_URL',
-    rawValue: LINKEDIN_URL,
+    detail: 'in/lucas-leopoldo',
     href: LINKEDIN_URL,
-  },
-  {
-    id: 'whatsapp',
-    label: 'WhatsApp',
-    varName: 'WHATSAPP_URL',
-    rawValue: WHATSAPP_URL,
-    href: WHATSAPP_URL,
   },
   {
     id: 'email',
     label: 'E-mail',
-    varName: 'EMAIL_CONTATO',
-    rawValue: EMAIL_CONTATO,
-    href: isLinkConfigured(EMAIL_CONTATO) ? `mailto:${EMAIL_CONTATO}` : EMAIL_CONTATO,
+    detail: EMAIL_CONTATO,
+    href: `mailto:${EMAIL_CONTATO}`,
   },
 ] as const;
 
