@@ -354,7 +354,7 @@ export default function App() {
                   Quem sou eu?
                 </h2>
                 <p className="mt-2 font-display text-[17px] font-semibold text-gold-hover sm:text-[18px]">
-                  De Porto Velho para os grandes projetos industriais
+                  De Porto Velho, Rondônia, para os grandes projetos industriais
                 </p>
 
                 <div className="mt-6 max-w-[62ch] space-y-4 text-[15.5px] leading-[1.75] text-steel-light sm:text-[16px]">
@@ -388,7 +388,7 @@ export default function App() {
                   </p>
                   <p>
                     Depois da faculdade, comecei minha jornada profissional na
-                    Avro. Mais tarde, consegui chegar ao cargo que sempre busquei
+                    Havro. Mais tarde, consegui chegar ao cargo que sempre busquei
                     como projetista em uma empresa de grande porte do setor
                     sucroenergético.
                   </p>
